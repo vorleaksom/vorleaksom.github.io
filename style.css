@@ -330,8 +330,9 @@ main, .nav, footer { width: min(1080px, 100% - 40px); margin-inline: auto; }
 /* Education card next to the jobs, with the cat looking over it */
 .experience-row { display: grid; grid-template-columns: 1fr 306px; align-items: start; gap: 24px; }
 .education { margin-top: -84px; }
-.peek { height: 84px; margin-right: 30px; overflow: hidden; }
-.peek svg { display: block; width: 132px; margin-left: auto; }
+/* Cut only the bottom, so the cap can fly above the cat */
+.peek { height: 84px; margin-right: 30px; clip-path: inset(-90px -30px 0); }
+.peek svg { display: block; width: 132px; margin-left: auto; overflow: visible; cursor: pointer; }
 .cap-base { fill: #1f6b72; }
 .cap-top { fill: #24304d; stroke: var(--cat-paw); stroke-width: 3; stroke-linejoin: round; }
 .cap-tassel { fill: none; stroke: #f0c38e; stroke-width: 5; stroke-linecap: round; }
@@ -348,6 +349,12 @@ main, .nav, footer { width: min(1080px, 100% - 40px); margin-inline: auto; }
 .game-panel { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 20px; padding: 24px; color: #ffffff; text-align: center; }
 .game-panel[hidden] { display: none; }
 .game-panel p { max-width: 40ch; font-size: 1.1rem; }
+.game-cat { height: clamp(76px, 24vw, 116px); }
+.game-cat svg { display: block; height: 100%; overflow: visible; }
+.mood { display: none; }
+[data-mood="cool"] .cool, [data-mood="happy"] .happy, [data-mood="oops"] .oops { display: inline; }
+.glasses-line { fill: none; stroke: #16213a; stroke-width: 7; stroke-linecap: round; }
+.glasses-shine { fill: none; stroke: #ffffff; stroke-width: 5; stroke-linecap: round; opacity: 0.5; }
 .bug { position: absolute; width: 56px; height: 56px; padding: 4px; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
 .bug-body { fill: #ff8f6b; }
 .bug-head { fill: #ffc2ad; }

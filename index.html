@@ -281,13 +281,19 @@
         <!-- The cat looks over the card -->
         <div class="peek" aria-hidden="true">
           <svg id="peek-cat" viewBox="88 26 224 150">
+            <g id="peek-head">
             <path class="cat-body" d="M104 128 98 50c-1-12 11-17 20-9l50 42ZM296 128l6-78c1-12-11-17-20-9l-50 42Z"/>
             <path class="cat-pink" d="m116 104-4-38 28 24ZM284 104l4-38-28 24Z"/>
             <ellipse class="cat-body" cx="200" cy="150" rx="108" ry="88"/>
             <path class="face-line" d="M138 142q20-28 40 0M222 142q20-28 40 0"/>
+            <path class="cat-nose" d="M192 172h16l-8 9Z"/>
+            <path class="cat-mouth" d="M184 184q8 9 16 0q8 9 16 0"/>
+            <g id="peek-cap">
             <path class="cap-base" d="M166 66v20q34 16 68 0V66Z"/>
             <path class="cap-top" d="m200 32 72 26-72 26-72-26Z"/>
             <path class="cap-tassel" d="m200 58 56 8v24"/>
+            </g>
+            </g>
           </svg>
         </div>
         <div class="card education-card reveal">
@@ -310,6 +316,38 @@
         <p class="game-numbers"><span>Caught: <b id="score">0</b></span><span>Time: <b id="time">20</b></span><span>Best: <b id="best">0</b></span></p>
         <div id="board" class="board">
           <div id="game-panel" class="game-panel">
+            <!-- The cat shows up when the game ends, with a face for each result -->
+            <div id="game-cat" class="game-cat" aria-hidden="true" hidden>
+              <svg viewBox="60 8 280 234">
+                <path class="cat-body" d="M104 128 98 50c-1-12 11-17 20-9l50 42ZM296 128l6-78c1-12-11-17-20-9l-50 42Z"/>
+                <path class="cat-pink" d="m116 104-4-38 28 24ZM284 104l4-38-28 24Z"/>
+                <ellipse class="cat-body" cx="200" cy="150" rx="108" ry="88"/>
+                <path class="cat-pink" d="M112 172a16 10 0 1 0 32 0 16 10 0 1 0-32 0M256 172a16 10 0 1 0 32 0 16 10 0 1 0-32 0"/>
+                <path class="cat-nose" d="M190 166h20l-10 11Z"/>
+                <g class="mood cool">
+                  <path class="glasses-line" d="M100 126 134 132M300 126 266 132M190 134h20"/>
+                  <path class="eye-dark" d="M130 118h62v18q0 22-24 22h-14q-24 0-24-22ZM208 118h62v18q0 22-24 22h-14q-24 0-24-22Z"/>
+                  <path class="glasses-shine" d="m144 146 16-18M222 146l16-18"/>
+                  <path class="face-line" d="M180 188q22 18 44-4"/>
+                </g>
+                <g class="mood happy">
+                  <path class="face-line" d="M138 142q20-28 40 0M222 142q20-28 40 0M176 184q12 16 24 0q12 16 24 0"/>
+                </g>
+                <g class="mood oops">
+                  <path fill="#ffffff" d="M136 134a22 24 0 1 0 44 0 22 24 0 1 0-44 0M220 134a22 24 0 1 0 44 0 22 24 0 1 0-44 0"/>
+                  <path id="oops-eyes" class="eye-dark" d="M146 124a12 12 0 1 0 24 0 12 12 0 1 0-24 0M230 124a12 12 0 1 0 24 0 12 12 0 1 0-24 0"/>
+                  <ellipse class="eye-dark" cx="200" cy="196" rx="9" ry="11"/>
+                  <g id="oops-bug"><g transform="translate(-100 -30.5) scale(1.5)">
+                    <path class="bug-legs" d="M188 38l-7-5M187 45h-8M189 52l-7 5M212 38l7-5M213 45h8M211 52l7 5M196 29l-4-6M204 29l4-6"/>
+                    <ellipse class="bug-body" cx="200" cy="46" rx="13" ry="15"/>
+                    <circle class="bug-head" cx="200" cy="31" r="7"/>
+                    <path class="bug-line" d="M200 38v22"/>
+                  </g></g>
+                </g>
+                <ellipse class="cat-paw game-paw" cx="106" cy="222" rx="24" ry="18"/>
+                <ellipse class="cat-paw game-paw" cx="294" cy="222" rx="24" ry="18"/>
+              </svg>
+            </div>
             <p id="game-message" role="status">Some bugs got into my portfolio. Catch as many as you can in 20 seconds!</p>
             <button id="start-game" class="button button-main" type="button">Start</button>
           </div>
@@ -321,7 +359,7 @@
     <section id="contact" class="section">
       <div class="card contact reveal">
         <h2>Let's talk</h2>
-        <p>Have a role, a project or a question? Send me a message.</p>
+        <p>Got an idea, a project or just want to say hi? My inbox is open.</p>
         <div class="buttons">
           <!-- EDIT: data-email is the address people copy -->
           <button id="copy-email" class="button button-main" type="button" data-email="vorleaksom@gmail.com">Copy my email</button>

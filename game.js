@@ -5,6 +5,7 @@ const bugSize = 56;
 const board = document.querySelector("#board");
 const gamePanel = document.querySelector("#game-panel");
 const gameMessage = document.querySelector("#game-message");
+const gameCat = document.querySelector("#game-cat");
 const startButton = document.querySelector("#start-game");
 const scoreText = document.querySelector("#score");
 const timeText = document.querySelector("#time");
@@ -26,6 +27,7 @@ let lastCatch = 0;
 let secondsLeft = 0;
 let bugTimer;
 let clockTimer;
+let catMoves;
 let best = Number(localStorage.getItem("bestScore")) || 0;
 bestText.textContent = best;
 
@@ -38,6 +40,7 @@ function startGame() {
   scoreText.textContent = score;
   timeText.textContent = secondsLeft;
   gamePanel.hidden = true;
+  if (catMoves) catMoves.revert();
 
   addBug();
   bugTimer = setInterval(addBug, 600);
@@ -60,9 +63,11 @@ function endGame() {
     localStorage.setItem("bestScore", best);
   }
 
-  gameMessage.textContent = `You caught ${score}. ${getComment()}`;
+  const result = getResult();
+  gameMessage.textContent = `You caught ${score}. ${result.comment}`;
   startButton.textContent = "Play again";
   gamePanel.hidden = false;
+  showGameCat(result.mood);
   if (isNewBest) throwConfetti(startButton);
 
   // A short pause, so a fast click does not start a new game by mistake
@@ -73,10 +78,36 @@ function endGame() {
   }, 800);
 }
 
-function getComment() {
-  if (score >= 25) return "Wow, ready for production!";
-  if (score >= 12) return "Nice work, the testers are happy.";
-  return "Some bugs escaped. It happens to all of us.";
+function getResult() {
+  if (score >= 25) return { mood: "cool", comment: "Wow, ready for production!" };
+  if (score >= 12) return { mood: "happy", comment: "Nice work, the testers are happy." };
+  return { mood: "oops", comment: "Some bugs escaped. It happens to all of us." };
+}
+
+// The cat jumps in and reacts to the score
+function showGameCat(mood) {
+  gameCat.dataset.mood = mood;
+  gameCat.hidden = false;
+  if (!canAnimate) return;
+
+  catMoves = gsap.context(() => {
+    gsap.from(gameCat, { y: 140, scale: 0.5, opacity: 0, duration: 0.6, ease: "back.out(1.8)" });
+
+    if (mood === "oops") {
+      // The bug walks on the cat's head and the eyes follow it
+      const walk = { duration: 1.1, repeat: -1, yoyo: true, ease: "sine.inOut" };
+      gsap.fromTo("#oops-bug", { x: -26, rotation: -12, transformOrigin: "50% 100%" }, { x: 26, rotation: 12, ...walk });
+      gsap.fromTo("#oops-eyes", { x: -7 }, { x: 7, ...walk });
+      return;
+    }
+
+    // A good score: hop three times with the paws up
+    gsap.timeline({ delay: 0.6 })
+      .to(".game-paw", { y: -70, duration: 0.25, ease: "back.out(2)" })
+      .to("#game-cat svg", { y: -16, duration: 0.2, repeat: 5, yoyo: true, ease: "power2.out" }, 0.1)
+      .to(".game-paw", { y: 0, duration: 0.4, ease: "bounce.out" });
+    gsap.fromTo("#game-cat svg", { rotation: -4 }, { rotation: 4, transformOrigin: "50% 100%", duration: 0.9, repeat: -1, yoyo: true, ease: "sine.inOut" });
+  });
 }
 
 function addBug() {

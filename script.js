@@ -315,9 +315,19 @@ function animateScroll() {
     });
   });
 
-  // The cat pops up behind the education card, then moves its head slowly
-  gsap.from("#peek-cat", { y: 90, duration: 0.8, delay: 0.6, ease: "back.out(1.6)", scrollTrigger: { trigger: ".education-card", start: "top 85%" } });
+  // The cat pops up behind the education card, throws its cap once, then moves its head slowly
+  gsap.from("#peek-cat", { y: 90, duration: 0.8, delay: 0.6, ease: "back.out(1.6)", onComplete: () => throwCap.restart(), scrollTrigger: { trigger: ".education-card", start: "top 85%" } });
   gsap.fromTo("#peek-cat", { rotation: -3 }, { rotation: 3, transformOrigin: "50% 100%", duration: 2, yoyo: true, repeat: -1, ease: "sine.inOut" });
+
+  // Hover or tap: the cat hops and throws its cap in the air
+  const throwCap = gsap.timeline({ paused: true })
+    .to("#peek-head", { y: -26, duration: 0.25, ease: "power2.out" })
+    .to("#peek-cap", { y: -100, rotation: 180, transformOrigin: "50% 50%", duration: 0.45, ease: "power2.out" }, 0.05)
+    .to("#peek-cap", { y: 0, rotation: 360, duration: 0.45, ease: "power2.in" }, 0.5)
+    .to("#peek-head", { y: 0, duration: 0.6, ease: "bounce.out" }, 0.95);
+  document.querySelector("#peek-cat").addEventListener("pointerenter", () => {
+    if (!throwCap.isActive()) throwCap.restart();
+  });
 
   // The timeline line draws itself
   gsap.fromTo(".timeline", { "--timeline-progress": 0 }, {
