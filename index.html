@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vorleak Som | Senior Software Engineer</title>
+  <meta name="description" content="Portfolio of Vorleak Som, senior software engineer.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>">
+
+  <!-- Set the theme before the page shows, so it does not flash -->
+  <script>
+    const savedTheme = localStorage.getItem("theme");
+    const systemTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = savedTheme || systemTheme;
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Soft moving shapes behind the page -->
+  <div class="blobs" aria-hidden="true">
+    <span class="blob blob-blue"></span>
+    <span class="blob blob-slate"></span>
+    <span class="blob blob-teal"></span>
+  </div>
+
+  <!-- Shows how far you have scrolled -->
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- ===== Menu ===== -->
+  <header class="nav">
+    <a class="logo" href="#home">Vorleak<span>.</span></a>
+    <nav id="menu" class="menu" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#game">Play</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-buttons">
+      <button id="theme-button" class="round-button" type="button" aria-label="Switch between light and dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg>
+      </button>
+      <button id="menu-button" class="round-button menu-button" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Intro ===== -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <h1>
+          <span class="hello">Hi, I'm <span class="wave" aria-hidden="true">👋</span></span>
+          <span class="name" id="name">Vorleak.</span>
+        </h1>
+        <p class="role">
+          <span class="sr-only">Senior Software Engineer</span>
+          <span id="role" aria-hidden="true">Senior Software Engineer</span><span class="cursor" aria-hidden="true"></span>
+        </p>
+        <p class="specialty">Specializing in backend development</p>
+        <!-- EDIT: one or two sentences about what you do -->
+        <p class="lead">I build reliable backend systems for e-commerce logistics using C#, .NET, and SQL Server. I enjoy solving complex business problems and writing clean, maintainable code.</p>
+        <div class="buttons">
+          <a class="button button-main" href="#projects">See my work</a>
+          <!-- EDIT: put cv.pdf in this folder, then remove this line and the arrow below to show the button
+          <a class="button button-light" href="cv.pdf" target="_blank" rel="noopener">View my CV</a>
+          -->
+        </div>
+      </div>
+
+      <!-- The mascot: click the cat to make it talk -->
+      <div class="mascot">
+        <p id="bubble" class="bubble" role="status"></p>
+        <button id="cat-button" class="cat-button" type="button" aria-label="Pet the cat">
+        <svg id="cat" viewBox="0 0 400 380" aria-hidden="true">
+          <ellipse class="cat-shadow" cx="200" cy="352" rx="150" ry="14"/>
+          <path id="cat-tail" class="cat-line" d="M292 318c54 4 70-42 46-72-14-18-36-8-30 10"/>
+          <path class="cat-body" d="M108 346c-6-92 30-140 92-140s98 48 92 140Z"/>
+          <g id="cat-head">
+            <path class="cat-body" d="M104 128 98 50c-1-12 11-17 20-9l50 42Z"/>
+            <path class="cat-body" d="m296 128 6-78c1-12-11-17-20-9l-50 42Z"/>
+            <path class="cat-pink" d="m116 104-4-38 28 24Z"/>
+            <path class="cat-pink" d="m284 104 4-38-28 24Z"/>
+            <ellipse class="cat-body" cx="200" cy="150" rx="108" ry="88"/>
+            <g class="cat-eye">
+              <ellipse class="eye-white" cx="158" cy="146" rx="23" ry="26"/>
+              <g class="pupil"><circle class="eye-dark" cx="158" cy="148" r="14"/><circle class="eye-white" cx="163" cy="142" r="5"/></g>
+            </g>
+            <g class="cat-eye">
+              <ellipse class="eye-white" cx="242" cy="146" rx="23" ry="26"/>
+              <g class="pupil"><circle class="eye-dark" cx="242" cy="148" r="14"/><circle class="eye-white" cx="247" cy="142" r="5"/></g>
+            </g>
+            <ellipse class="cat-cheek" cx="124" cy="182" rx="15" ry="9"/>
+            <ellipse class="cat-cheek" cx="276" cy="182" rx="15" ry="9"/>
+            <path class="cat-nose" d="M192 176h16l-8 9Z"/>
+            <path class="cat-mouth normal-mouth" d="M200 185c0 12-18 14-22 4M200 185c0 12 18 14 22 4"/>
+            <!-- Extra faces: the page shows one when you click the cat -->
+            <g class="face face-happy">
+              <path class="face-line" d="M138 154q20-28 40 0M222 154q20-28 40 0"/>
+              <path class="face-dark" d="M179 190h42c0 18-9 26-21 26s-21-8-21-26Z"/>
+              <ellipse class="face-tongue" cx="200" cy="208" rx="10" ry="6"/>
+            </g>
+            <g class="face face-cool">
+              <path class="face-line" d="M188 138q12-8 24 0M128 138 96 130M272 138l32-8"/>
+              <rect class="face-dark" x="126" y="124" width="64" height="42" rx="15"/>
+              <rect class="face-dark" x="210" y="124" width="64" height="42" rx="15"/>
+              <path class="face-shine" d="m140 152 14-18M224 152l14-18"/>
+              <path class="cat-mouth" d="M186 195q20 10 34-7"/>
+            </g>
+            <g class="face face-wink">
+              <path class="face-line" d="M222 154q20-28 40 0"/>
+              <path class="face-tongue" d="M192 196v10a8 8 0 0 0 16 0v-10Z"/>
+              <path class="cat-mouth" d="M180 191q20 13 40 0"/>
+            </g>
+            <g class="face face-surprised">
+              <path class="cat-mouth" d="M140 111q18-11 36 0M224 111q18-11 36 0"/>
+              <ellipse class="face-dark" cx="200" cy="203" rx="9" ry="12"/>
+            </g>
+            <g class="face face-stars">
+              <g transform="translate(158 147)"><path class="face-star" d="M0-24 5.9-8.1 22.8-7.4 9.5 3.1 14.1 19.4 0 10-14.1 19.4-9.5 3.1-22.8-7.4-5.9-8.1Z"/></g>
+              <g transform="translate(242 147)"><path class="face-star" d="M0-24 5.9-8.1 22.8-7.4 9.5 3.1 14.1 19.4 0 10-14.1 19.4-9.5 3.1-22.8-7.4-5.9-8.1Z"/></g>
+              <path class="face-dark" d="M179 190h42c0 18-9 26-21 26s-21-8-21-26Z"/>
+              <ellipse class="face-tongue" cx="200" cy="208" rx="10" ry="6"/>
+            </g>
+            <path class="cat-mouth cat-whisker" d="M112 164 74 156M112 176l-38 4M288 164l38-8M288 176l38 4"/>
+          </g>
+          <rect class="laptop" x="118" y="238" width="164" height="104" rx="12"/>
+          <path class="laptop-logo" d="m186 278-14 12 14 12M214 278l14 12-14 12"/>
+          <rect class="laptop-base" x="96" y="338" width="208" height="14" rx="7"/>
+          <ellipse id="paw-left" class="cat-paw" cx="122" cy="332" rx="21" ry="14"/>
+          <ellipse id="paw-right" class="cat-paw" cx="278" cy="332" rx="21" ry="14"/>
+          <g class="sleep" aria-hidden="true"><text x="306" y="84" font-size="26">z</text><text x="328" y="58" font-size="34">z</text><text x="354" y="26" font-size="44">Z</text></g>
+        </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="section">
+      <h2>About me</h2>
+      <!-- EDIT: 3 or 4 sentences about you -->
+      <div class="about-row">
+        <div class="card about-card reveal">
+          <p>I'm a software engineer specializing in backend development, with a Master's degree in IT Engineering. I started my career in the insurance industry, where I built a solid foundation in system development and database design, working with C#, .NET, and SSRS.</p>
+          <p>Since 2021, I've been working in e-commerce logistics. I develop and maintain backend systems for customs declarations, parcel tracking, and business integrations, and I help move legacy .NET code to modern .NET.</p>
+          <p>Working in two industries has taught me to learn quickly and adapt when technologies or requirements change. I enjoy improving existing systems and making complex code easier to understand and maintain.</p>
+        </div>
+
+        <!-- EDIT: quick facts about you, written like C# code -->
+        <div class="card code-card reveal" aria-hidden="true">
+          <p class="code-title"><i></i><i></i><i></i>Vorleak.cs</p>
+          <div class="code">
+            <p><b>var</b> vorleak = <b>new</b> <em>Engineer</em></p>
+            <p>{</p>
+            <p class="indent">Focus = <q>Backend</q>,</p>
+            <p class="indent">Stack = [<q>C#</q>, <q>.NET</q>, <q>SQL Server</q>],</p>
+            <p class="indent">Industries = [<q>Insurance</q>, <q>Logistics</q>],</p>
+            <p class="indent">Degree = <q>Master's in IT Engineering</q>,</p>
+            <p class="indent">LikesCats = <b>true</b></p>
+            <p>};<span class="cursor"></span></p>
+          </div>
+        </div>
+      </div>
+      <ul class="stats">
+        <li class="card reveal"><strong class="count">10+</strong>years in software development</li>
+        <li class="card reveal"><strong class="count">600+</strong>tickets worked on</li>
+        <li class="card reveal"><strong>2</strong>industries: insurance and logistics</li>
+      </ul>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <!-- EDIT: keep only the skills you can talk about in an interview -->
+      <div class="grid skills">
+        <div class="card reveal">
+          <h3>Backend</h3>
+          <ul class="chips"><li><span>C#</span></li><li><span>.NET</span></li><li><span>.NET Framework</span></li><li><span>REST APIs</span></li><li><span>Webhooks</span></li><li><span>Entity Framework</span></li><li><span>Hangfire</span></li></ul>
+        </div>
+        <div class="card reveal">
+          <h3>Database</h3>
+          <ul class="chips"><li><span>SQL Server</span></li><li><span>T-SQL</span></li><li><span>Migration scripts</span></li><li><span>SSRS reports</span></li></ul>
+        </div>
+        <div class="card reveal">
+          <h3>Testing and tools</h3>
+          <ul class="chips"><li><span>Unit tests</span></li><li><span>Integration tests</span></li><li><span>Git</span></li><li><span>GitLab</span></li><li><span>Jira</span></li><li><span>AI-assisted development</span></li><li><span>Claude Code</span></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <!-- EDIT: copy one <article> block to add a project -->
+      <!-- For public code, replace the "private" line with: <a class="link" href="your link">View code</a> -->
+      <div class="grid projects">
+        <article class="reveal">
+          <div class="card project tilt">
+            <div class="project-top cover-blue" aria-hidden="true">{ }</div>
+            <h3>Customs declarations</h3>
+            <p>Parcels need a customs declaration to cross a border. I build the features that create and send them, read the answers, and alert the team when something fails, so parcels keep moving.</p>
+            <p class="tags"><span>C#</span><span>.NET</span><span>SQL Server</span><span>Webhooks</span></p>
+            <p class="private">Company project, private code</p>
+          </div>
+        </article>
+        <article class="reveal">
+          <div class="card project tilt">
+            <div class="project-top cover-slate" aria-hidden="true">&lt;/&gt;</div>
+            <h3>Moving old .NET to new</h3>
+            <p>I move old .NET Framework code to modern .NET, test it, then remove the old version. So far, I've moved 15+ API endpoints, background jobs and sets of business rules, so there is less old code to maintain.</p>
+            <p class="tags"><span>.NET</span><span>Hangfire</span><span>Integration tests</span></p>
+            <p class="private">Company project, private code</p>
+          </div>
+        </article>
+        <article class="reveal">
+          <div class="card project tilt">
+            <div class="project-top cover-teal" aria-hidden="true">SELECT *</div>
+            <h3>Insurance system</h3>
+            <p>I developed management information systems (MIS) for an insurance company. I designed databases, built features in C#, and created SSRS reports that gave teams the information they needed.</p>
+            <p class="tags"><span>C#</span><span>.NET</span><span>Database design</span><span>SSRS</span></p>
+            <p class="private">Company project, private code</p>
+          </div>
+        </article>
+        <article class="reveal">
+          <div class="card project tilt">
+            <div class="project-top cover-blue" aria-hidden="true">^_^</div>
+            <h3>This portfolio</h3>
+            <p>The site you are on now. It has an animated cat, a small game, dark mode and a phone layout, all in plain HTML, CSS and JavaScript.</p>
+            <p class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Claude Code</span></p>
+            <a class="link" href="https://github.com/vorleaksom/vorleaksom.github.io">View code</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section id="experience" class="section">
+      <h2>Experience</h2>
+      <!-- EDIT: newest job first -->
+      <ol class="timeline">
+        <li class="reveal">
+          <p class="date">2021 to now</p>
+          <h3>Senior Software Engineer, e-commerce logistics platform</h3>
+          <p>I design, build and test features for customs declarations and parcel tracking. I also fix production issues and help move the platform to modern .NET.</p>
+        </li>
+        <li class="reveal">
+          <p class="date">2016 to 2021</p>
+          <h3>MIS Development Officer, insurance company</h3>
+          <p>I worked on system development and database design with C# and .NET, and built reports with SSRS.</p>
+        </li>
+        <li class="reveal">
+          <p class="date">2020</p>
+          <h3>Master's degree in IT Engineering</h3>
+          <p>I completed it after a Bachelor's degree in IT Engineering.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== Game ===== -->
+    <section id="game" class="section">
+      <h2>Take a break: catch the bugs</h2>
+      <div class="card game reveal">
+        <p class="game-numbers"><span>Caught: <b id="score">0</b></span><span>Time: <b id="time">20</b></span><span>Best: <b id="best">0</b></span></p>
+        <div id="board" class="board">
+          <div id="game-panel" class="game-panel">
+            <p id="game-message" role="status">Some bugs got into my portfolio. Catch as many as you can in 20 seconds!</p>
+            <button id="start-game" class="button button-main" type="button">Start</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="section">
+      <div class="card contact reveal">
+        <h2>Let's talk</h2>
+        <p>Have a role, a project or a question? Send me a message.</p>
+        <div class="buttons">
+          <!-- EDIT: data-email is the address people copy -->
+          <button id="copy-email" class="button button-main" type="button" data-email="vorleaksom@gmail.com">Copy my email</button>
+          <a class="button button-light" href="https://github.com/vorleaksom">GitHub</a>
+          <a class="button button-light" href="https://www.linkedin.com/in/vorleak-som-15b727207/">LinkedIn</a>
+        </div>
+        <p id="copy-message" class="copy-message" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year">2026</span> Vorleak Som</footer>
+
+  <!-- GSAP is the animation library -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
