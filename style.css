@@ -287,7 +287,8 @@ main, .nav, footer { width: min(1080px, 100% - 40px); margin-inline: auto; }
 .projects { grid-template-columns: repeat(2, 1fr); }
 .projects article { display: grid; }
 .project { display: flex; flex-direction: column; gap: 10px; padding: 22px; }
-.project-top { display: grid; place-items: center; height: 80px; border-radius: 14px; color: #ffffff; font: 700 1.6rem Poppins, sans-serif; }
+.project-head { display: flex; align-items: center; gap: 14px; }
+.project-top { display: grid; flex: none; place-items: center; width: 52px; height: 52px; border-radius: 14px; color: #ffffff; font: 700 1.1rem Poppins, sans-serif; }
 .cover-blue { background: var(--cover-blue); }
 .cover-slate { background: var(--cover-slate); }
 .cover-teal { background: var(--cover-teal); }
