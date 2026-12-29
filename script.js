@@ -315,6 +315,10 @@ function animateScroll() {
     });
   });
 
+  // The cat pops up behind the education card, then moves its head slowly
+  gsap.from("#peek-cat", { y: 90, duration: 0.8, delay: 0.6, ease: "back.out(1.6)", scrollTrigger: { trigger: ".education-card", start: "top 85%" } });
+  gsap.fromTo("#peek-cat", { rotation: -3 }, { rotation: 3, transformOrigin: "50% 100%", duration: 2, yoyo: true, repeat: -1, ease: "sine.inOut" });
+
   // The timeline line draws itself
   gsap.fromTo(".timeline", { "--timeline-progress": 0 }, {
     "--timeline-progress": 1,

@@ -72,8 +72,7 @@
           <span class="name" id="name">Vorleak.</span>
         </h1>
         <p class="role">
-          <span class="sr-only">Senior Software Engineer</span>
-          <span id="role" aria-hidden="true">Senior Software Engineer</span><span class="cursor" aria-hidden="true"></span>
+          <span id="role">Senior Software Engineer</span><span class="cursor" aria-hidden="true"></span>
         </p>
         <p class="specialty">Specializing in backend development</p>
         <!-- EDIT: one or two sentences about what you do -->
@@ -261,24 +260,47 @@
     <!-- ===== Experience ===== -->
     <section id="experience" class="section">
       <h2>Experience</h2>
+      <div class="experience-row">
       <!-- EDIT: newest job first -->
       <ol class="timeline">
         <li class="reveal">
           <p class="date">2021 to now</p>
           <h3>Senior Software Engineer and Support Lead, e-commerce logistics platform</h3>
-          <p>I joined as a Senior Software Engineer and was later promoted to also lead support, helping customers and partners with customs issues, system guidance and questions. I design, build and test features for customs declarations and parcel tracking. I also fix production issues and help move the platform to modern .NET.</p>
+          <p class="promoted">↑ Promoted from Senior Software Engineer</p>
+          <p>I lead support for customers and partners, helping with customs issues, system guidance and questions. I design, build and test features for customs declarations and parcel tracking. I also fix production issues and help move the platform to modern .NET.</p>
         </li>
         <li class="reveal">
           <p class="date">2016 to 2021</p>
           <h3>MIS Development Officer, insurance company</h3>
-          <p>I started as a System Developer and was later promoted. I worked on system development and database design with C# and ASP.NET, and built reports with SSRS.</p>
-        </li>
-        <li class="reveal">
-          <p class="date">2018 to 2020</p>
-          <h3>Master's degree in IT Engineering</h3>
-          <p>I completed it after a Bachelor's degree in Computer Science. I also have a Bachelor's degree in English for Teaching.</p>
+          <p class="promoted">↑ Promoted from System Developer</p>
+          <p>I worked on system development and database design with C# and ASP.NET, and built reports with SSRS.</p>
         </li>
       </ol>
+
+      <div class="education">
+        <!-- The cat looks over the card -->
+        <div class="peek" aria-hidden="true">
+          <svg id="peek-cat" viewBox="88 26 224 150">
+            <path class="cat-body" d="M104 128 98 50c-1-12 11-17 20-9l50 42ZM296 128l6-78c1-12-11-17-20-9l-50 42Z"/>
+            <path class="cat-pink" d="m116 104-4-38 28 24ZM284 104l4-38-28 24Z"/>
+            <ellipse class="cat-body" cx="200" cy="150" rx="108" ry="88"/>
+            <path class="face-line" d="M138 142q20-28 40 0M222 142q20-28 40 0"/>
+            <path class="cap-base" d="M166 66v20q34 16 68 0V66Z"/>
+            <path class="cap-top" d="m200 32 72 26-72 26-72-26Z"/>
+            <path class="cap-tassel" d="m200 58 56 8v24"/>
+          </svg>
+        </div>
+        <div class="card education-card reveal">
+          <h3>Education</h3>
+          <!-- EDIT: highest degree first -->
+          <ul>
+            <li><p class="date">2018 to 2020</p><strong>Master's in IT Engineering</strong><p>Royal University of Phnom Penh</p></li>
+            <li><p class="date">2012 to 2016</p><strong>Bachelor's in Computer Science</strong><p>Royal University of Phnom Penh</p></li>
+            <li><p class="date">2013 to 2017</p><strong>Bachelor's in English for Teaching</strong><p>Western University</p></li>
+          </ul>
+        </div>
+      </div>
+      </div>
     </section>
 
     <!-- ===== Game ===== -->

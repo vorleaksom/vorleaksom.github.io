@@ -325,6 +325,22 @@ main, .nav, footer { width: min(1080px, 100% - 40px); margin-inline: auto; }
 .timeline li p:last-child { color: var(--text-soft); }
 .date { color: var(--main); font-size: 0.92rem; font-weight: 600; }
 
+.timeline .promoted { width: fit-content; margin: 6px 0; padding: 3px 12px; border-radius: 15px; background: var(--blue); color: var(--main); font-size: clamp(0.78rem, 3.4vw, 0.9rem); font-weight: 600; }
+
+/* Education card next to the jobs, with the cat looking over it */
+.experience-row { display: grid; grid-template-columns: 1fr 306px; align-items: start; gap: 24px; }
+.education { margin-top: -84px; }
+.peek { height: 84px; margin-right: 30px; overflow: hidden; }
+.peek svg { display: block; width: 132px; margin-left: auto; }
+.cap-base { fill: #1f6b72; }
+.cap-top { fill: #24304d; stroke: var(--cat-paw); stroke-width: 3; stroke-linejoin: round; }
+.cap-tassel { fill: none; stroke: #f0c38e; stroke-width: 5; stroke-linecap: round; }
+.education-card { position: relative; padding: 24px 20px; }
+.education-card::before, .education-card::after { content: ""; position: absolute; top: -9px; right: 128px; width: 26px; height: 18px; border-radius: 50%; background: var(--cat-paw); }
+.education-card::after { right: 38px; }
+.education-card ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 14px; }
+.education-card li p:last-child { color: var(--text-soft); font-size: 0.95rem; }
+
 /* ===== Game ===== */
 .game-numbers { display: flex; justify-content: space-between; margin-bottom: 16px; color: var(--text-soft); }
 .game-numbers b { display: inline-block; color: var(--main); font-size: 1.2rem; font-variant-numeric: tabular-nums; }
@@ -354,7 +370,8 @@ footer { padding-block: 30px; color: var(--text-soft); text-align: center; }
 
 /* ===== Phones and small tablets ===== */
 @media (max-width: 1000px) {
-  .about-row { grid-template-columns: 1fr; }
+  .about-row, .experience-row { grid-template-columns: 1fr; }
+  .education { margin-top: 0; }
 }
 
 @media (max-width: 780px) {
@@ -372,8 +389,8 @@ footer { padding-block: 30px; color: var(--text-soft); text-align: center; }
     box-shadow: var(--shadow);
   }
   .menu a { padding: 10px 14px; }
-  .hero { grid-template-columns: 1fr; gap: 24px; }
-  .hero { padding-top: 76px; }
+  .hero { grid-template-columns: 1fr; gap: 16px; }
+  .hero { padding-top: 64px; }
   .mascot { order: -1; width: min(60vw, 240px); }
   .role { font-size: min(5.9vw, 2.1rem); }
   .section { padding-block: 44px; }
