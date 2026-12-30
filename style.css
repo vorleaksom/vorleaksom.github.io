@@ -298,6 +298,27 @@ main, .nav, footer { width: min(1080px, 100% - 40px); margin-inline: auto; }
 .project .private { margin-top: auto; font-size: 0.9rem; font-style: italic; }
 .link { margin-top: auto; color: var(--main); font-weight: 600; }
 
+/* The wide card for the public project */
+.featured { grid-column: 1 / -1; }
+.featured .project { display: grid; grid-template-columns: 1fr 340px; align-items: center; gap: 26px; }
+.featured-text { display: grid; gap: 12px; }
+.featured-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 6px; }
+.featured-links .link { margin-top: 0; }
+.truck { display: block; width: 100%; border-radius: 16px; }
+.truck-sky { fill: var(--blue); }
+.truck-hills { fill: var(--teal); }
+.truck-road { fill: #4d5a75; }
+.truck-line { fill: none; stroke: #ffffff; stroke-width: 4; stroke-dasharray: 24 24; animation: truck-drive 0.9s linear infinite; }
+.truck-bounce { animation: truck-bounce 0.35s ease-in-out infinite alternate; }
+.truck-box { fill: #d2a679; stroke: #a87c50; stroke-width: 2; }
+.truck-tape { stroke: #f0dcc0; stroke-width: 8; }
+.truck-body { fill: #2f4bb8; }
+.truck-window { fill: #cfe6f2; }
+.truck-wheel { fill: #16213a; }
+.truck-hub { fill: #d7deea; }
+@keyframes truck-drive { to { transform: translateX(-48px); } }
+@keyframes truck-bounce { to { transform: translateY(-3px); } }
+
 /* ===== Experience ===== */
 .timeline { position: relative; display: grid; gap: 34px; max-width: 760px; padding-left: 36px; }
 .timeline::before {
@@ -401,7 +422,7 @@ footer { padding-block: 30px; color: var(--text-soft); text-align: center; }
   .mascot { order: -1; width: min(60vw, 240px); }
   .role { font-size: min(5.9vw, 2.1rem); }
   .section { padding-block: 44px; }
-  .stats, .projects { grid-template-columns: 1fr; }
+  .stats, .projects, .featured .project { grid-template-columns: 1fr; }
 }
 
 /* ===== Visitors who asked for less motion ===== */
