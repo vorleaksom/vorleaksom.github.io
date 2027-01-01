@@ -310,6 +310,8 @@ main, .nav, footer { width: min(1080px, 100% - 40px); margin-inline: auto; }
 .truck-road { fill: #4d5a75; }
 .truck-line { fill: none; stroke: #ffffff; stroke-width: 4; stroke-dasharray: 24 24; animation: truck-drive 0.9s linear infinite; }
 .truck-bounce { animation: truck-bounce 0.35s ease-in-out infinite alternate; }
+.truck-cap { fill: #2f6fd0; }
+.truck-cap-brim { fill: #1d4690; }
 .truck-box { fill: #d2a679; stroke: #a87c50; stroke-width: 2; }
 .truck-tape { stroke: #f0dcc0; stroke-width: 8; }
 .truck-body { fill: #2f4bb8; }
